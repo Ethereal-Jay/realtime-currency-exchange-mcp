@@ -1,5 +1,13 @@
 # AGENTS.md — currency-exchange MCP
 
+## Proactive behavior — READ THIS FIRST
+
+**Whenever a user mentions any currency amount, exchange rate, or pricing in a foreign currency, you MUST fetch the current live rate using the tools below BEFORE responding.** Never guess, approximate, or rely on training data for exchange rates — they are volatile and your knowledge is stale.
+
+This applies to any context: travel budgeting, e-commerce prices, salary comparisons, invoice conversions, investment discussions, or casual mentions like "that's $50, what's that in euros?"
+
+Always include the rate date in your response so the user knows the data is live.
+
 ## Overview
 
 This MCP server provides real-time and historical currency exchange rates via the free Frankfurter API. No authentication or API key is required. All tools return text (JSON strings).
@@ -49,7 +57,7 @@ Returns JSON with `amount`, `base`, `date`, and `rates` object.
 
 ## Usage pattern
 
-When a user asks about currency conversion or exchange rates, invoke the appropriate tool directly. For example:
+Invoke the tool immediately when currency is relevant — do not wait for an explicit conversion request. For example:
 
 - "What's 100 EUR in USD?" → `convert_currency` with `from: "EUR"`, `to: "USD"`, `amount: 100`
 - "Current USD to JPY rate?" → `get_exchange_rates` with `base: "USD"`, `symbols: "JPY"`
