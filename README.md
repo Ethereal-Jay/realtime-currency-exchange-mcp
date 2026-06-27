@@ -2,6 +2,8 @@
 
 Real-time currency exchange MCP server powered by the free [Frankfurter API](https://www.frankfurter.app/). No API key required.
 
+**Transport:** stdio &nbsp;|&nbsp; **Runtime:** Node.js &nbsp;|&nbsp; **Data source:** European Central Bank
+
 ## Features
 
 - **Live exchange rates** — get the latest rates for any currency pair
@@ -21,22 +23,70 @@ cd realtime-currency-exchange-mcp
 npm install
 ```
 
-## Register with opencode
+The entry point is `index.js`. Run it with `node index.js` — it communicates via stdio.
 
-Add to `~/.opencode/opencode.json`:
+## Harness configuration
+
+Add the following to your MCP client config, replacing `/path/to/repo` with the absolute path to the cloned directory.
+
+### opencode
+
+`~/.opencode/opencode.json`:
 
 ```json
 {
   "mcp": {
     "currency-exchange": {
       "type": "local",
-      "command": ["node", "/absolute/path/to/realtime-currency-exchange-mcp/index.js"]
+      "command": ["node", "/path/to/repo/index.js"]
     }
   }
 }
 ```
 
-Restart opencode. The tools will appear as `currency-exchange_*`.
+### Claude Code / Claude Desktop
+
+`~/.claude/claude_desktop_config.json` or `~/.claude.json`:
+
+```json
+{
+  "mcpServers": {
+    "currency-exchange": {
+      "command": "node",
+      "args": ["/path/to/repo/index.js"]
+    }
+  }
+}
+```
+
+### Cursor
+
+`.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "currency-exchange": {
+      "command": "node",
+      "args": ["/path/to/repo/index.js"]
+    }
+  }
+}
+```
+
+### Generic MCP client
+
+```json
+{
+  "currency-exchange": {
+    "transport": "stdio",
+    "command": "node",
+    "args": ["/path/to/repo/index.js"]
+  }
+}
+```
+
+Restart your harness after adding the config. Tools will appear as `currency-exchange_get_exchange_rates`, `currency-exchange_convert_currency`, etc.
 
 ## Tools
 
@@ -46,6 +96,8 @@ Restart opencode. The tools will appear as `currency-exchange_*`.
 | `convert_currency` | Convert an amount between two currencies |
 | `list_currencies` | List all supported currency codes and names |
 | `get_historical_rates` | Exchange rates for a specific past date |
+
+Detailed tool parameters and usage patterns are in [AGENTS.md](AGENTS.md).
 
 ## API
 
